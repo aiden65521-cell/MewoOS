@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>MewoOS Store</title>
+<script src="../../OS/Network/appNetwork.js"></script>
+
+    <style>
+        body {
+            background:#000;
+            color:white;
+            font-family:Arial;
+            margin:0;
+            padding:0;
+        }
+
+        #settingsBtn {
+            width:90%;
+            margin:15px auto 5px auto;
+            display:block;
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            background:#3a3aff;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        h2 {
+            padding:16px;
+            margin:0;
+        }
+
+        .grid {
+            display:grid;
+            grid-template-columns:repeat(3, 1fr);
+            gap:16px;
+            padding:16px;
+        }
+
+        .app-card {
+            background:#111;
+            padding:12px;
+            border-radius:10px;
+            text-align:center;
+            cursor:pointer;
+            transition:0.2s;
+        }
+
+        .app-card:hover {
+            background:#1a1a1a;
+        }
+
+        .app-card img {
+            width:64px;
+            height:64px;
+            border-radius:12px;
+        }
+        #navBar {
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    height:60px;
+    background:#050505;
+    border-top:1px solid #222;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    z-index:9999;
+}
+
+.nav-btn {
+    font-size:26px;
+    color:#aaa;
+    cursor:pointer;
+    transition:0.2s;
+    user-select:none;
+}
+
+.nav-btn:hover {
+    color:white;
+    transform:scale(1.2);
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div id="storeScreen">
+
+        <button id="settingsBtn">Settings</button>
+
+        <h2>MewoOS Store</h2>
+
+        <div id="grid" class="grid"></div>
+
+    </div>
+
+    <script>
+        // Load apps created in AppPost
+        let posted = JSON.parse(localStorage.getItem("MewoApps") || "[]");
+
+        const grid = document.getElementById("grid");
+
+        // Build the store grid
+        posted.forEach(app => {
+            const card = document.createElement("div");
+            card.className = "app-card";
+
+            card.innerHTML = `
+                <img src="${app.icon}">
+                <div>${app.name}</div>
+            `;
+
+            card.addEventListener("click", () => {
+                localStorage.setItem("SelectedApp", JSON.stringify(app));
+                window.location.href = "appview.html";
+            });
+
+            grid.appendChild(card);
+        });
+
+        // Settings button → opens settings.html
+        document.getElementById("settingsBtn").addEventListener("click", () => {
+            window.location.href = "settings.html";
+        });
+        // Back button
+document.getElementById("navBack").onclick = () => {
+    history.back();
+};
+
+// Home button
+document.getElementById("navHome").onclick = () => {
+    window.location.href = "home.html";
+};
+
+// App Switcher (placeholder)
+document.getElementById("navSwitcher").onclick = () => {
+    alert("App Switcher coming soon!");
+};
+
+    </script>
+<div id="navBar">
+    <div class="nav-btn" id="navBack">←</div>
+    <div class="nav-btn" id="navHome">●</div>
+    <div class="nav-btn" id="navSwitcher">■</div>
+</div>
+
+</body>
+</html>

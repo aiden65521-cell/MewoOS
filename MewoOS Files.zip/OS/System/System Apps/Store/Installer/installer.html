@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>MewoOS Home</title>
+
+    <style>
+        body {
+            background:#000;
+            color:white;
+            font-family:Arial, sans-serif;
+            margin:0;
+            padding:0;
+        }
+
+        /* Top bar */
+        #topBar {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:10px 16px;
+            background:#080808;
+            border-bottom:1px solid #222;
+        }
+
+        #osName {
+            font-size:18px;
+            font-weight:bold;
+        }
+
+        /* App grid */
+        #grid {
+            display:grid;
+            grid-template-columns:repeat(3, 1fr);
+            gap:16px;
+            padding:16px;
+            padding-bottom:80px; /* space for nav bar */
+        }
+
+        .app-card {
+            background:#111;
+            padding:12px;
+            border-radius:14px;
+            text-align:center;
+            cursor:pointer;
+            transition:0.2s;
+            border:1px solid #222;
+        }
+
+        .app-card:hover {
+            background:#181818;
+            transform:translateY(-2px);
+        }
+
+        .app-card img {
+            width:64px;
+            height:64px;
+            border-radius:16px;
+            background:#222;
+        }
+
+        .app-name {
+            margin-top:8px;
+            font-size:14px;
+            word-break:break-word;
+        }
+
+        /* NAV BAR */
+        #navBar {
+            position:fixed;
+            bottom:0;
+            left:0;
+            right:0;
+            height:60px;
+            background:#050505;
+            border-top:1px solid #222;
+            display:flex;
+            justify-content:space-around;
+            align-items:center;
+            z-index:9999;
+        }
+
+        .nav-btn {
+            font-size:26px;
+            color:#aaa;
+            cursor:pointer;
+            transition:0.2s;
+            user-select:none;
+        }
+
+        .nav-btn:hover {
+            color:white;
+            transform:scale(1.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top bar -->
+    <div id="topBar">
+        <div id="osName">MewoOS</div>
+    </div>
+
+    <!-- App grid -->
+    <div id="grid"></div>
+
+    <!-- NAV BAR -->
+    <div id="navBar">
+        <div class="nav-btn" id="navBack">←</div>
+        <div class="nav-btn" id="navHome">●</div>
+        <div class="nav-btn" id="navSwitcher">■</div>
+    </div>
+
+    <script>
+        /* Load installed apps */
+        let installed = JSON.parse(localStorage.getItem("InstalledApps") || "[]");
+        const grid = document.getElementById("grid");
+
+        if (installed.length === 0) {
+            const msg = document.createElement("div");
+            msg.style.padding = "16px";
+            msg.style.color = "#888";
+            msg.textContent = "No apps installed yet. Open the Store to install apps.";
+            grid.appendChild(msg);
+        } else {
+            installed.forEach(app => {
+                const card = document.createElement("div");
+                card.className = "app-card";
+
+                card.innerHTML = `
+                    <img src="${app.icon}">
+                    <div class="app-name">${app.name}</div>
+                `;
+
+                card.addEventListener("click", () => {
+                    window.location.href = "../../" + app.entry;
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        /* NAV BAR BUTTONS */
+
+        // Back button
+        document.getElementById("navBack").onclick = () => {
+            history.back();
+        };
+
+        // Home button
+        document.getElementById("navHome").onclick = () => {
+            window.location.href = "home.html";
+        };
+
+        // App Switcher (placeholder)
+        document.getElementById("navSwitcher").onclick = () => {
+            alert("App Switcher coming soon!");
+        };
+        // Back button
+document.getElementById("navBack").onclick = () => {
+    history.back();
+};
+
+// Home button
+document.getElementById("navHome").onclick = () => {
+    window.location.href = "home.html";
+};
+
+// App Switcher (placeholder)
+document.getElementById("navSwitcher").onclick = () => {
+    alert("App Switcher coming soon!");
+};
+
+    </script>
+
+</body>
+</html>

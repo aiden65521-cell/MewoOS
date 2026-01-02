@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>App View</title>
+
+    <style>
+        body { background:#000; color:white; font-family:Arial; margin:0; padding:20px; }
+        img { width:96px; height:96px; border-radius:16px; }
+        button {
+            margin-top:20px;
+            padding:10px 20px;
+            border:none;
+            border-radius:8px;
+            background:#3a3aff;
+            color:white;
+            cursor:pointer;
+        }
+
+        #navBar {
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    height:60px;
+    background:#050505;
+    border-top:1px solid #222;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    z-index:9999;
+}
+
+.nav-btn {
+    font-size:26px;
+    color:#aaa;
+    cursor:pointer;
+    transition:0.2s;
+    user-select:none;
+}
+
+.nav-btn:hover {
+    color:white;
+    transform:scale(1.2);
+}
+
+    </style>
+</head>
+
+<body>
+    <div id="app"></div>
+    <button id="installBtn">Install</button>
+
+    <script>
+        let app = JSON.parse(localStorage.getItem("SelectedApp"));
+
+        document.getElementById("app").innerHTML = `
+            <img src="${app.icon}">
+            <h2>${app.name}</h2>
+            <p>${app.description}</p>
+        `;
+
+        document.getElementById("installBtn").addEventListener("click", () => {
+            let installed = JSON.parse(localStorage.getItem("InstalledApps") || "[]");
+
+            if (!installed.some(a => a.name === app.name)) {
+                installed.push(app);
+                localStorage.setItem("InstalledApps", JSON.stringify(installed));
+            }
+
+            alert("App Installed!");
+        });
+        // Back button
+document.getElementById("navBack").onclick = () => {
+    history.back();
+};
+
+// Home button
+document.getElementById("navHome").onclick = () => {
+    window.location.href = "home.html";
+};
+
+// App Switcher (placeholder)
+document.getElementById("navSwitcher").onclick = () => {
+    alert("App Switcher coming soon!");
+};
+
+    </script>
+    <div id="navBar">
+    <div class="nav-btn" id="navBack">←</div>
+    <div class="nav-btn" id="navHome">●</div>
+    <div class="nav-btn" id="navSwitcher">■</div>
+</div>
+</body>
+</html>
